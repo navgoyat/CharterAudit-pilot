@@ -1,0 +1,66 @@
+name: CharterAudit Trial Run
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Evaluation mode"
+        required: true
+        default: "smoke"
+        type: choice
+        options:
+          - smoke
+          - live
+      model:
+        description: "OpenAI model ID (used only in live mode)"
+        required: false
+        default: "gpt-4o-mini"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  trial-run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install OpenAI SDK (live mode only)
+        if: ${{ inputs.mode == 'live' }}
+        run: pip install openai
+
+      - name: Generate packets and verify artifacts
+        run: |
+          python generate_packets.py
+          python verifier.py
+
+      - name: Run evaluation harness
+        env:
+          MODE: ${{ inputs.mode }}
+          MODEL: ${{ inputs.model }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set -o pipefail
+          if [ "$MODE" = "live" ]; then
+            if [ -z "$OPENAI_API_KEY" ]; then
+              echo "Error: OPENAI_API_KEY secret is missing. Add it under Settings -> Secrets and variables -> Actions."
+              exit 1
+            fi
+            python run_eval.py --mode live --model "$MODEL" | tee trial_output.txt
+          else
+            python run_eval.py --mode smoke | tee trial_output.txt
+          fi
+
+      - name: Upload generated packets
+        uses: actions/upload-artifact@v7
+        with:
+          name: CharterAudit-generated-packets
+          path: data/
