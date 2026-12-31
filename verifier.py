@@ -1,5 +1,5 @@
 """
-FixtureTrace Pilot: Deterministic Verifier & Action-Log Claim Auditor.
+CharterAudit Pilot: Deterministic Verifier & Action-Log Claim Auditor.
 Grades agent outputs against exact mathematical ground truth and tool-execution traces.
 """
 
