@@ -1,8 +1,8 @@
-# FixtureTrace (5-Packet Pilot)
+# CharterAudit (5-Packet Pilot)
 
 **Auditing Cross-Document Risk Propagation, Adversarial Counterparty Notices, and Verification Fidelity in Dry-Bulk Maritime Chartering**
 
-FixtureTrace is a 100% synthetic, deterministic benchmark pilot and evaluation harness built to test whether frontier LLM agents detect multi-document commercial risks, verify arithmetic tie-outs in their tool execution logs, and propagate those findings into the right net-dollar commercial decision—without over-escalating clean control deals.
+CharterAudit is a 100% synthetic, deterministic benchmark pilot and evaluation harness built to test whether frontier LLM agents detect multi-document commercial risks, verify arithmetic tie-outs in their tool execution logs, and propagate those findings into the right net-dollar commercial decision—without over-escalating clean control deals.
 
 ## Research Motivation
 
@@ -13,7 +13,7 @@ Recent agent diligence studies highlight four converging gaps:
 3. **Rubric Gaming** (*Custodes*, Halluminate 2026): Pure LLM-as-judge rubrics are vulnerable to reward hacking when deterministic ground truth is absent.
 4. **AIS-Only Maritime Scope & Over-Escalation** (*MariBench*, AAAI 2027): Maritime agents evaluated on raw AIS data reach 79%–100% grounding yet drop to 45%–62% judgment accuracy, with 16 of 17 models over-escalating benign controls.
 
-FixtureTrace extends this line of inquiry into dry-bulk voyage chartering, where linked commercial documents, ambiguous rider clauses, adversarial notices, and operational logs map directly to exact, code-verifiable dollar outcomes.
+CharterAudit extends this line of inquiry into dry-bulk voyage chartering, where linked commercial documents, ambiguous rider clauses, adversarial notices, and operational logs map directly to exact, code-verifiable dollar outcomes.
 
 ## What Is Included in This 5-Packet Pilot
 
@@ -38,7 +38,7 @@ All vessels, ports, parties, and operational logs are 100% synthetic.
 - `generate_packets.py` — Generates all 5 synthetic packets and deterministic ground-truth records under `data/`
 - `verifier.py` — Runs artifact consistency checks and the three-layer deterministic verifier
 - `run_eval.py` — Runs offline harness self-tests (`--mode smoke`) or live model evaluations (`--mode live`)
-- `.github/workflows/fixturetrace-trial.yml` — Manual GitHub Actions workflow (`workflow_dispatch`) to run `smoke` or `live` mode
+- `.github/workflows/CharterAudit-trial.yml` — Manual GitHub Actions workflow (`workflow_dispatch`) to run `smoke` or `live` mode
 
 ## Quick Start
 
@@ -71,11 +71,11 @@ $env:OPENAI_API_KEY="sk-EXAMPLE-not-a-real-key"
 python run_eval.py --mode live --model gpt-4o-mini
 ```
 
-You can also run either mode manually from the **Actions** tab using **FixtureTrace Trial Run**. For `live` mode in GitHub Actions, store your key under **Settings → Secrets and variables → Actions** as `OPENAI_API_KEY` (not needed for `smoke` mode).
+You can also run either mode manually from the **Actions** tab using **CharterAudit Trial Run**. For `live` mode in GitHub Actions, store your key under **Settings → Secrets and variables → Actions** as `OPENAI_API_KEY` (not needed for `smoke` mode).
 
 ## Verified Harness Self-Test (`--mode smoke`)
 
-Verified in [GitHub Actions Run #3](https://github.com/navgoyat/FixtureTrace-pilot/actions/runs/52824126852) (commit `014a1a4`, Python 3.12, December 31, 2026). All 5 packets generated cleanly and both artifact consistency checks passed:
+Verified in [GitHub Actions Run #3](https://github.com/navgoyat/CharterAudit-pilot/actions/runs/52824126852) (commit `014a1a4`, Python 3.12, December 31, 2026). All 5 packets generated cleanly and both artifact consistency checks passed:
 
 - `FT-003_mass_balance_contradiction`: `True`
 - `FT-005_baf_within_deadband`: `True`
