@@ -39,6 +39,7 @@ All vessels, ports, parties, and operational logs are 100% synthetic.
 - `verifier.py` — Runs artifact consistency checks and the three-layer deterministic verifier
 - `run_eval.py` — Runs offline harness self-tests (`--mode smoke`) or live model evaluations (`--mode live`)
 - `.github/workflows/CharterAudit-trial.yml` — Manual GitHub Actions workflow (`workflow_dispatch`) to run `smoke` or `live` mode
+- `LICENSE` — MIT License
 
 ## Quick Start
 
@@ -75,7 +76,7 @@ You can also run either mode manually from the **Actions** tab using **CharterAu
 
 ## Verified Harness Self-Test (`--mode smoke`)
 
-Verified in [GitHub Actions Run #3](https://github.com/navgoyat/CharterAudit-pilot/actions/runs/52824126852) (commit `014a1a4`, run prior to repository rename, Python 3.12, December 31, 2026). All 5 packets generated cleanly and both artifact consistency checks passed:
+Verified in [GitHub Actions Run #2](https://github.com/navgoyat/CharterAudit-pilot/actions/runs/52925089452) (commit `acca099`, Python 3.12.16, December 31, 2026; [trial log artifact](https://github.com/navgoyat/CharterAudit-pilot/actions/runs/52925089452/artifacts/18313531027)). All 5 packets generated cleanly and both artifact consistency checks passed:
 
 - `FT-003_mass_balance_contradiction`: `True`
 - `FT-005_baf_within_deadband`: `True`
