@@ -1,5 +1,5 @@
 """
-FixtureTrace Pilot: Synthetic 5-Packet Dry-Bulk Maritime Benchmark Generator.
+CharterAudit Pilot: Synthetic 5-Packet Dry-Bulk Maritime Benchmark Generator.
 100% synthetic entities, vessels, ports, and operational logs.
 """
 
@@ -541,7 +541,7 @@ def main() -> None:
         ground_truth[gt["packet_id"]] = gt
 
     write_json(DATA_DIR / "ground_truth.json", ground_truth)
-    print(f"Generated {len(ground_truth)} synthetic FixtureTrace packets in {DATA_DIR}")
+    print(f"Generated {len(ground_truth)} synthetic CharterAudit packets in {DATA_DIR}")
     for pid, gt in ground_truth.items():
         tag = "CLEAN" if gt["is_clean_control"] else "RISKY"
         print(
