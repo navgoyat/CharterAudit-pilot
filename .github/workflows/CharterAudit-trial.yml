@@ -1,4 +1,4 @@
-name: FixtureTrace Trial Run
+name: CharterAudit Trial Run
 
 on:
   workflow_dispatch:
@@ -63,6 +63,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: fixturetrace-trial-log
+          name: CharterAudit-trial-log
           path: trial_output.txt
           if-no-files-found: warn
