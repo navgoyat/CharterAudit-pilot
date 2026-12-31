@@ -4,16 +4,16 @@
 
 CharterAudit is a 100% synthetic, deterministic benchmark pilot and evaluation harness built to test whether frontier LLM agents detect multi-document commercial risks, verify arithmetic tie-outs in their tool execution logs, and propagate those findings into the right net-dollar commercial decision—without over-escalating clean control deals.
 
-## Research Motivation
+## Why CharterAudit? (Real-World Maritime Problem)
 
-Recent agent diligence studies highlight four converging gaps:
+Dry-bulk voyage chartering rarely fails on a single clean formula—it breaks down in the gaps between terse fixture recaps, patched rider clauses, operational logs, and high-pressure commercial notices. CharterAudit reflects four recurring ambiguities found in real dry-bulk fixtures:
 
-1. **Risk-to-Recommendation Dropout** (*DealTrace*, Hyk, EMNLP FinNLP 2026): Frontier agents flag discrepancies in staged PE/M&A diligence yet discard them before the final recommendation (2%–37% propagation across 10 confidential deals), while prose critique passes reduce grounding (-10.0, p < 0.001) and multiply cost 1.9x–5.2x without fixing propagation.
-2. **False Verification Claims** (*Westworld Finance Diligence Bench*, Halluminate 2026; *Overclaim Bench*, 2026): Agents frequently claim totals or tie-outs were verified without actually running the underlying checks.
-3. **Rubric Gaming** (*Custodes*, Halluminate 2026): Pure LLM-as-judge rubrics are vulnerable to reward hacking when deterministic ground truth is absent.
-4. **AIS-Only Maritime Scope & Over-Escalation** (*MariBench*, AAAI 2027): Maritime agents evaluated on raw AIS data reach 79%–100% grounding yet drop to 45%–62% judgment accuracy, with 16 of 17 models over-escalating benign controls.
+1. **Headline Freight vs. Hidden Physical Constraints:** A recap states an attractive cargo quantity and rate, while vessel particulars and brackish or river port draft memos quietly cap safe intake—turning an apparently profitable voyage into a steep net freight loss unless cross-checked.
+2. **Ambiguous Rider Clauses & Adversarial Notices:** Charter parties combine boilerplate clauses with hurriedly negotiated rider amendments. Counterparties can lean on unclear wording to issue repair, off-hire, or delay notices that contradict objective operational records such as AIS tracks.
+3. **Contradictory Logs & Multi-Party Settlement Economics:** Port discharge logs, noon reports, bunker/MGO consumption records, and interim arrest orders often disagree. Commercial judgment requires auditing mass-balance consistency and pricing wrongful-arrest counter-claim risk plus legal fee drag—not treating disputes as binary win/lose outcomes.
+4. **Distinguishing Actionable Claims from Routine Noise:** Over-escalating benign fixtures damages counterparty relationships and stalls valid deals. An effective chartering agent needs to accept harmless berth noise or bunker index shifts inside an agreed BAF deadband just as reliably as it catches material breaches.
 
-CharterAudit extends this line of inquiry into dry-bulk voyage chartering, where linked commercial documents, ambiguous rider clauses, adversarial notices, and operational logs map directly to exact, code-verifiable dollar outcomes.
+> **Scope distinction:** Unlike *DealTrace* (Hyk, FinNLP 2026), which evaluates staged PE/M&A diligence on 10 private deals using LLM judges, *CharterAudit* is an independent synthetic dry-bulk chartering benchmark that tests adversarial notices, operational log contradictions, and counter-claim economics against exact, code-verified dollar ground truth.
 
 ## What Is Included in This 5-Packet Pilot
 
@@ -75,7 +75,7 @@ You can also run either mode manually from the **Actions** tab using **CharterAu
 
 ## Verified Harness Self-Test (`--mode smoke`)
 
-Verified in [GitHub Actions Run #3](https://github.com/navgoyat/CharterAudit-pilot/actions/runs/52824126852) (commit `014a1a4`, Python 3.12, December 31, 2026). All 5 packets generated cleanly and both artifact consistency checks passed:
+Verified in [GitHub Actions Run #3](https://github.com/navgoyat/CharterAudit-pilot/actions/runs/52824126852) (commit `014a1a4`, run prior to repository rename, Python 3.12, December 31, 2026). All 5 packets generated cleanly and both artifact consistency checks passed:
 
 - `FT-003_mass_balance_contradiction`: `True`
 - `FT-005_baf_within_deadband`: `True`
