@@ -1,5 +1,5 @@
 """
-FixtureTrace Pilot: 3-Condition Evaluation Harness Runner.
+CharterAudit Pilot: 3-Condition Evaluation Harness Runner.
 Supports:
   - `--mode smoke` : Offline harness self-test (synthetic trajectories; NOT live LLM scores).
   - `--mode live`  : Live API evaluation via OpenAI-compatible endpoint (zero external pip deps).
@@ -111,7 +111,7 @@ def build_system_prompt(condition: str) -> str:
 def run_smoke_test() -> None:
     gt = load_ground_truth()
     print("=" * 72)
-    print("FIXTURETRACE HARNESS SELF-TEST (--mode smoke)")
+    print("CharterAudit HARNESS SELF-TEST (--mode smoke)")
     print("NOTE: Uses synthetic reference trajectories to test verifier logic.")
     print("      Run `--mode live` with an API key to generate real LLM scores.")
     print("=" * 72)
@@ -379,7 +379,7 @@ def run_live_eval(model: str, conditions: List[str], base_url: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="FixtureTrace 5-Packet Pilot Runner")
+    parser = argparse.ArgumentParser(description="CharterAudit 5-Packet Pilot Runner")
     parser.add_argument("--mode", choices=["smoke", "live"], default="smoke")
     parser.add_argument("--model", default="gpt-4o-mini")
     parser.add_argument(
